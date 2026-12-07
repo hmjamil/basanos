@@ -19,5 +19,6 @@ keywords:
   - label noise
   - anytime-valid inference
   - clinical prediction models
-repository-code: "https://github.com/REPLACE-WITH-ACCOUNT/basanos"
-# Zenodo adds the DOI after the first archived release; add it here and in the paper.
+doi: 10.5281/zenodo.24956798
+repository-code: "https://github.com/hmjamil/basanos"
+
