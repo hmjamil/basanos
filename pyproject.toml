@@ -15,6 +15,10 @@ dependencies = ["numpy>=1.22", "scipy>=1.9"]
 classifiers = ["Programming Language :: Python :: 3",
                "Topic :: Scientific/Engineering :: Medical Science Apps."]
 
+[project.urls]
+Homepage = "https://github.com/hmjamil/basanos"
+DOI = "https://doi.org/10.5281/zenodo.24956798"
+
 [project.scripts]
 basanos = "basanos.cli:main"
 

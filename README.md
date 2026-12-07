@@ -1,8 +1,8 @@
 # Basanos
 
-**Verification budgets and label fragility for paired comparisons of frozen prediction rules.**
-
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24956798.svg)](https://doi.org/10.5281/zenodo.24956798)
+
+**Verification budgets and label fragility for paired comparisons of frozen prediction rules.**
 
 *Basanos* (βάσανος) is the touchstone on which ancient assayers judged gold from a small streak: settling a question by examining only part of the evidence.
 
