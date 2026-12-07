@@ -2,6 +2,8 @@
 
 **Verification budgets and label fragility for paired comparisons of frozen prediction rules.**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24956798.svg)](https://doi.org/10.5281/zenodo.24956798)
+
 *Basanos* (βάσανος) is the touchstone on which ancient assayers judged gold from a small streak: settling a question by examining only part of the evidence.
 
 You have two frozen models, a baseline and one with an extra measurement, each giving a predicted probability for every participant in a fixed cohort. You want to know whether the extra measurement lowers the Brier score, and the reference outcomes are costly to check. `basanos` answers three practical questions:
