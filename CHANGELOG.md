@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.2 (2026-12-08)
+
+Reproduction materials only; the package code is unchanged from 0.3.0.
+* `reproduce/simulations/sim_validity_wr.py`: error control of the disagreement-weighted test drawing with
+  replacement on the simulated validity populations, with the margin 1e-7 below, 1e-7 above, or exactly at the true
+  gain; reports wrong-direction, "above" and unresolved rates separately.
+
 ## 0.3.1 (2026-12-08)
 
 Reproduction materials only; the package code is unchanged from 0.3.0.

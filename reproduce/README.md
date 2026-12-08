@@ -36,6 +36,7 @@ Run from `simulations/` with `basanos` installed. Each script is seeded and repr
 |---|---|---|
 | `sim_validity.py` | printed rates | Wrong-direction rates of the uniform and without-replacement weighted tests at α = 0.01, 0.05, 0.20 |
 | `sim_validity_general.py` | printed rates | Error control with arbitrary fixed sampling weights and unequal costs |
+| `sim_validity_wr.py` | printed rates | Error control of the with-replacement weighted test, margin just below, just above, or at the true gain (about 3 min) |
 | `sim_regime.py` | `sim_regime.csv` | Simulated regimes (2,000 comparisons) |
 | `sim_design_cost.py` | `sim_design_cost.csv` | Sampling designs, census hybrid and unequal costs (1,500 comparisons) |
 
