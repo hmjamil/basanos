@@ -22,7 +22,8 @@ predictions without refitting (except the refit bootstrap, which refits on purpo
 | Round 2 | `posthoc_round2.ipynb`, fresh session; upload `hemascope_registered_results.zip` | `posthoc2_*.csv` | Error-level sensitivity; weighted test without replacement; random reclassification within the assay band; Holm-adjusted bootstrap p-values |
 | Round 3 | `posthoc_round3.ipynb`, same procedure | `posthoc3_*.csv` | Census-then-sample hybrid; refit bootstrap |
 | Round 4 | `posthoc_round4.ipynb`, same procedure | `posthoc4_design_cost.csv` | Predicted-variance sampling design; unequal costs (simulated costs on the NHANES claims) |
-| Round 5 | `posthoc_round5.ipynb`, same procedure | `posthoc5_constrained_fragility.csv` | Assay-constrained fragility count |
+| Round 5 | `posthoc_round5.ipynb`, same procedure | `posthoc5_constrained_fragility.csv` | Fragility constrained to the symmetric assay band |
+| Round 6 | `posthoc_round6.ipynb`, same procedure | `posthoc6_A_scenario_fragility.csv`, `posthoc6_B_refit_bootstrap_2000.csv` | Fragility constrained to the participants reclassified by the documented scenarios; refit bootstrap with 2,000 resamples and add-one p-values (supersedes the round-3 refit results) |
 
 Approximate run times on a standard Colab CPU: round 1, 20–40 minutes; round 2, about 10 minutes; round 3, 10–30
 minutes (500 model refits per cohort); round 4, a few minutes; round 5, a few minutes (mostly the NHANES download).

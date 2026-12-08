@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.1 (2026-12-08)
+
+Reproduction materials only; the package code is unchanged from 0.3.0.
+* `reproduce/posthoc_round6.ipynb` and its results: fragility constrained to the participants whose outcomes change
+  under the documented assay scenarios (the participants counted by m), for each scenario and their union, with the
+  symmetric band of round 5 and the union of both as sensitivity analyses; and the refit bootstrap rerun with 2,000
+  resamples, keeping tail counts so that p-values use the add-one form 2(min count + 1)/(B + 1) before Holm adjustment.
+  The 500-resample round-3 refit results remain archived but are superseded.
+* `make_figures_posthoc.py` draws Figure 9B from the round-6 refit bootstrap.
+* `make_tables_supplement.py` builds Table S3 from the round-6 scenario sets and uses add-one bootstrap p-values.
+
 ## 0.3.0 (2026-12-08)
 
 Added

@@ -85,7 +85,7 @@ ADD = {('F1', 1): '+ ferritin', ('F1', 2): '+ hsCRP', ('F2', 1): '+ fasting gluc
 d = pd.read_csv(DERIVED); d = d[(d.delta == 0) & d.blind]
 d = d.loc[sorted(d.index, key=lambda i: (list(FAM).index(d.family[i]), d.cycle[i], d.step[i]))].reset_index(drop=True)
 lab = [f"{FAM[r.family]} {CYC[r.cycle]}, {ADD[(r.family, r.step)]}" for _, r in d.iterrows()]
-H = pd.read_csv(f'{PH}/posthoc3_hybrid.csv'); R = pd.read_csv(f'{PH}/posthoc3_refit_bootstrap.csv')
+H = pd.read_csv(f'{PH}/posthoc3_hybrid.csv'); R = pd.read_csv(f'{PH}/posthoc6_B_refit_bootstrap_2000.csv')  # round 6: 2,000 refits (round 3 used 500)
 fig, axs = plt.subplots(1, 2, figsize=(7.6, 4.6), gridspec_kw={'wspace': 0.08}, sharey=True)
 ax = axs[0]; Y = np.arange(len(d))[::-1]
 for (i, r), y in zip(d.iterrows(), Y):

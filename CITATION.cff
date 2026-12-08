@@ -1,13 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Basanos: verification budgets and label fragility for paired comparisons of frozen prediction rules"
-version: 0.3.0
+version: 0.3.1
 date-released: 2026-12-08
 license: MIT
 authors:
   - family-names: Jamil
     given-names: Hasan M.
     affiliation: "Department of Computer Science, University of Idaho"
+    orcid: "https://orcid.org/0000-0002-3124-3780"
 abstract: >-
   Python package and command-line tool for exact verification budgets, anytime-valid
   comparators and label-fragility diagnostics when comparing two frozen prediction rules

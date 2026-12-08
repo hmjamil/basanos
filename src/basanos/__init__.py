@@ -12,7 +12,7 @@ from .fragility import (assay_difference_check, error_widened_bounds, fragility_
 from .stattests import (WeightedTest, predicted_variance_weights, replay_weighted_test, uniform_test_budgets,
                         unit_rise, weighted_wor_test)
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 __all__ = ["PairedBrier", "Certificate", "EPS", "first_resolution", "replay_certificate", "replay_certificate_many",
            "hindsight_budget", "apriori_budget", "disagreement_concentration", "fragility_count",
            "error_widened_bounds", "relabel", "multiplicative_shift", "linear_conversion", "assay_difference_check",
