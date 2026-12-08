@@ -61,6 +61,16 @@ while True:
         break
 ```
 
+Replaying a weighted test that draws without replacement on known outcomes (for evaluation), optionally with a
+predicted-variance design, unequal checking costs, or a census of the highest-disagreement units first:
+
+```python
+r = bs.weighted_wor_test(m, y, delta=0.0, alpha=0.05, runs=500, seed=1, design="predicted_variance")
+np.median(r["checks"]), (r["decision"] == 1).mean()
+cost = np.ones(m.n_units)                            # per-unit checking costs, if they differ
+bs.certificate_cost(m, y, order=bs.cost_aware_order(m, cost), cost=cost)
+```
+
 Once every outcome is known:
 
 ```python
@@ -99,6 +109,9 @@ The session file holds the predictions (with the input file's SHA-256), the meth
 | `apriori_budget`, `disagreement_concentration` | Planning before any outcome is checked. |
 | `WeightedTest`, `replay_weighted_test` | Disagreement-weighted anytime-valid test (with replacement; budget = distinct participants). |
 | `uniform_test_budgets` | Without-replacement betting confidence sequence under uniform random order. |
+| `weighted_wor_test` | Weighted test drawing without replacement under any fixed sampling design (`"disagreement"`, `"predicted_variance"`, `"cost_aware"`, or custom weights), with optional costs and census; applies the certificate's bounds at every step. |
+| `predicted_variance_weights`, `unit_rise` | Sampling weights from the predictions; per-unit realized contributions. |
+| `certificate_cost`, `cost_aware_order` | Certificate budgets in cost units; ordering by disagreement per unit cost. |
 | `fragility_count`, `error_widened_bounds` | Fragility to recorded-outcome errors. |
 | `relabel`, `multiplicative_shift`, `linear_conversion`, `assay_difference_check` | Relabeling under documented assay differences. |
 | `basanos` command (`basanos.cli`) | Session-based verification workflow with an audit trail (see above). |
@@ -107,7 +120,7 @@ The session file holds the predictions (with the input file's SHA-256), the meth
 ## Guarantees and their limits
 
 * **Certificate:** exact and deterministic for the recorded outcomes, under any checking order. It says nothing about outcome errors; use `fragility_count` for that.
-* **Statistical tests:** two-sided at level `alpha`. The uniform test requires uniform random order. The weighted test requires draws with the stated probabilities. The test suite checks wrong-direction error rates by simulation.
+* **Statistical tests:** two-sided at level `alpha`. The uniform test requires uniform random order. The weighted tests require draws with the stated probabilities, fixed before any outcome is checked (a census must also be fixed in advance). The test suite checks wrong-direction error rates by simulation. `weighted_wor_test` replays the procedure on known outcomes; the command-line tool's live weighted mode still implements the with-replacement test.
 * **Scope:** finite, fixed cohorts and frozen predictions. No population inference or clinical claim is implied.
 
 ## Tests
@@ -120,7 +133,7 @@ The suite checks the bounds, fragility counts and prevalence-restricted bounds a
 
 ## Reproducing the paper
 
-`reproduce/` contains the registered analysis notebook (it downloads the public NHANES files itself), the two post hoc cells, and the figure script. See `reproduce/README.md`. `examples/tutorial_nhanes_iron.ipynb` applies the package from scratch to one NHANES cohort.
+`reproduce/` contains the registered analysis notebook (it downloads the public NHANES files itself), the post hoc cells and notebooks (rounds 1–4), the simulation scripts (simulated data), the result tables of the runs reported in the paper, and the figure scripts. See `reproduce/README.md`, which maps each analysis to the script that produces it. `examples/tutorial_nhanes_iron.ipynb` applies the package from scratch to one NHANES cohort.
 
 ## Citation
 

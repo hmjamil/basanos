@@ -1,0 +1,55 @@
+family,cycle,step,claim,blind,n,delta,K_lo,K_hi,unconstrained,constrained,empty_set_steps
+F1,2015-2016,1,Iron 2015-2016: +ferritin,True,438,0.0,34,96,106,84,0
+F1,2015-2016,1,Iron 2015-2016: +ferritin,True,438,0.005,34,96,222,211,0
+F1,2015-2016,1,Iron 2015-2016: +ferritin,True,438,0.01,34,96,55,45,0
+F1,2015-2016,2,Iron 2015-2016: +hsCRP | ferritin,True,438,0.0,34,96,126,99,0
+F1,2015-2016,2,Iron 2015-2016: +hsCRP | ferritin,True,438,0.005,34,96,0,0,0
+F1,2015-2016,2,Iron 2015-2016: +hsCRP | ferritin,True,438,0.01,34,96,0,0,0
+F2,2015-2016,1,Glycemia 2015-2016: +fasting glucose,True,926,0.0,95,187,343,103,0
+F2,2015-2016,1,Glycemia 2015-2016: +fasting glucose,True,926,0.005,95,187,372,118,0
+F2,2015-2016,1,Glycemia 2015-2016: +fasting glucose,True,926,0.01,95,187,396,130,0
+F2,2015-2016,2,Glycemia 2015-2016: +insulin | fasting glucose,True,926,0.0,95,187,558,507,0
+F2,2015-2016,2,Glycemia 2015-2016: +insulin | fasting glucose,True,926,0.005,95,187,0,0,0
+F2,2015-2016,2,Glycemia 2015-2016: +insulin | fasting glucose,True,926,0.01,95,187,0,0,0
+F3,2015-2016,1,Albuminuria 2015-2016: +HbA1c,True,2043,0.0,197,321,1282,593,0
+F3,2015-2016,1,Albuminuria 2015-2016: +HbA1c,True,2043,0.005,197,321,1218,1218,0
+F3,2015-2016,1,Albuminuria 2015-2016: +HbA1c,True,2043,0.01,197,321,274,270,0
+F3,2015-2016,2,Albuminuria 2015-2016: +hsCRP | HbA1c,True,2043,0.0,197,321,1897,1896,0
+F3,2015-2016,2,Albuminuria 2015-2016: +hsCRP | HbA1c,True,2043,0.005,197,321,352,192,0
+F3,2015-2016,2,Albuminuria 2015-2016: +hsCRP | HbA1c,True,2043,0.01,197,321,56,0,0
+F1,2017-2020,1,Iron 2017-2020: +ferritin,False,608,0.0,37,101,61,51,0
+F1,2017-2020,1,Iron 2017-2020: +ferritin,False,608,0.005,37,101,295,236,0
+F1,2017-2020,1,Iron 2017-2020: +ferritin,False,608,0.01,37,101,36,32,0
+F1,2017-2020,2,Iron 2017-2020: +hsCRP | ferritin,False,608,0.0,37,101,476,426,0
+F1,2017-2020,2,Iron 2017-2020: +hsCRP | ferritin,False,608,0.005,37,101,16,12,0
+F1,2017-2020,2,Iron 2017-2020: +hsCRP | ferritin,False,608,0.01,37,101,0,0,0
+F2,2017-2020,1,Glycemia 2017-2020: +fasting glucose,True,1572,0.0,182,300,523,148,0
+F2,2017-2020,1,Glycemia 2017-2020: +fasting glucose,True,1572,0.005,182,300,560,161,0
+F2,2017-2020,1,Glycemia 2017-2020: +fasting glucose,True,1572,0.01,182,300,601,182,0
+F2,2017-2020,2,Glycemia 2017-2020: +insulin | fasting glucose,True,1572,0.0,182,300,854,813,0
+F2,2017-2020,2,Glycemia 2017-2020: +insulin | fasting glucose,True,1572,0.005,182,300,68,59,0
+F2,2017-2020,2,Glycemia 2017-2020: +insulin | fasting glucose,True,1572,0.01,182,300,0,0,0
+F3,2017-2020,1,Albuminuria 2017-2020: +HbA1c,True,3079,0.0,363,524,2123,1307,0
+F3,2017-2020,1,Albuminuria 2017-2020: +HbA1c,True,3079,0.005,363,524,1943,1921,0
+F3,2017-2020,1,Albuminuria 2017-2020: +HbA1c,True,3079,0.01,363,524,635,623,0
+F3,2017-2020,2,Albuminuria 2017-2020: +hsCRP | HbA1c,True,3079,0.0,363,524,2940,2940,0
+F3,2017-2020,2,Albuminuria 2017-2020: +hsCRP | HbA1c,True,3079,0.005,363,524,638,343,0
+F3,2017-2020,2,Albuminuria 2017-2020: +hsCRP | HbA1c,True,3079,0.01,363,524,112,17,0
+F1,2021-2023,1,Iron 2021-2023: +ferritin,True,363,0.0,12,54,34,26,0
+F1,2021-2023,1,Iron 2021-2023: +ferritin,True,363,0.005,12,54,86,57,0
+F1,2021-2023,1,Iron 2021-2023: +ferritin,True,363,0.01,12,54,50,47,0
+F1,2021-2023,2,Iron 2021-2023: +hsCRP | ferritin,True,363,0.0,12,54,59,44,0
+F1,2021-2023,2,Iron 2021-2023: +hsCRP | ferritin,True,363,0.005,12,54,0,0,0
+F1,2021-2023,2,Iron 2021-2023: +hsCRP | ferritin,True,363,0.01,12,54,0,0,0
+F2,2021-2023,1,Glycemia 2021-2023: +fasting glucose,True,1207,0.0,117,215,496,134,0
+F2,2021-2023,1,Glycemia 2021-2023: +fasting glucose,True,1207,0.005,117,215,536,157,0
+F2,2021-2023,1,Glycemia 2021-2023: +fasting glucose,True,1207,0.01,117,215,579,184,0
+F2,2021-2023,2,Glycemia 2021-2023: +insulin | fasting glucose,True,1207,0.0,117,215,306,250,0
+F2,2021-2023,2,Glycemia 2021-2023: +insulin | fasting glucose,True,1207,0.005,117,215,0,0,0
+F2,2021-2023,2,Glycemia 2021-2023: +insulin | fasting glucose,True,1207,0.01,117,215,0,0,0
+F3,2021-2023,1,Albuminuria 2021-2023: +HbA1c,True,2110,0.0,217,345,1506,1092,0
+F3,2021-2023,1,Albuminuria 2021-2023: +HbA1c,True,2110,0.005,217,345,905,892,0
+F3,2021-2023,1,Albuminuria 2021-2023: +HbA1c,True,2110,0.01,217,345,254,250,0
+F3,2021-2023,2,Albuminuria 2021-2023: +hsCRP | HbA1c,True,2110,0.0,217,345,1761,1736,0
+F3,2021-2023,2,Albuminuria 2021-2023: +hsCRP | HbA1c,True,2110,0.005,217,345,675,515,0
+F3,2021-2023,2,Albuminuria 2021-2023: +hsCRP | HbA1c,True,2110,0.01,217,345,237,144,0

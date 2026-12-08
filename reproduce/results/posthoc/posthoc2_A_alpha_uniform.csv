@@ -1,0 +1,55 @@
+family,cycle,step,claim,blind,n,alpha,uniform_median,uniform_unresolved
+F1,2015-2016,1,Iron 2015-2016: +ferritin,True,438,0.01,359.0,0
+F1,2015-2016,1,Iron 2015-2016: +ferritin,True,438,0.05,359.0,0
+F1,2015-2016,1,Iron 2015-2016: +ferritin,True,438,0.2,355.0,0
+F1,2015-2016,2,Iron 2015-2016: +hsCRP | ferritin,True,438,0.01,435.0,0
+F1,2015-2016,2,Iron 2015-2016: +hsCRP | ferritin,True,438,0.05,424.0,0
+F1,2015-2016,2,Iron 2015-2016: +hsCRP | ferritin,True,438,0.2,393.5,0
+F2,2015-2016,1,Glycemia 2015-2016: +fasting glucose,True,926,0.01,377.0,0
+F2,2015-2016,1,Glycemia 2015-2016: +fasting glucose,True,926,0.05,284.0,0
+F2,2015-2016,1,Glycemia 2015-2016: +fasting glucose,True,926,0.2,186.0,0
+F2,2015-2016,2,Glycemia 2015-2016: +insulin | fasting glucose,True,926,0.01,885.0,7
+F2,2015-2016,2,Glycemia 2015-2016: +insulin | fasting glucose,True,926,0.05,885.0,7
+F2,2015-2016,2,Glycemia 2015-2016: +insulin | fasting glucose,True,926,0.2,884.0,7
+F3,2015-2016,1,Albuminuria 2015-2016: +HbA1c,True,2043,0.01,1862.5,0
+F3,2015-2016,1,Albuminuria 2015-2016: +HbA1c,True,2043,0.05,1781.0,0
+F3,2015-2016,1,Albuminuria 2015-2016: +HbA1c,True,2043,0.2,1556.0,0
+F3,2015-2016,2,Albuminuria 2015-2016: +hsCRP | HbA1c,True,2043,0.01,2036.0,30
+F3,2015-2016,2,Albuminuria 2015-2016: +hsCRP | HbA1c,True,2043,0.05,2036.0,30
+F3,2015-2016,2,Albuminuria 2015-2016: +hsCRP | HbA1c,True,2043,0.2,2036.0,29
+F1,2017-2020,1,Iron 2017-2020: +ferritin,False,608,0.01,454.0,0
+F1,2017-2020,1,Iron 2017-2020: +ferritin,False,608,0.05,454.0,0
+F1,2017-2020,1,Iron 2017-2020: +ferritin,False,608,0.2,434.0,0
+F1,2017-2020,2,Iron 2017-2020: +hsCRP | ferritin,False,608,0.01,601.0,127
+F1,2017-2020,2,Iron 2017-2020: +hsCRP | ferritin,False,608,0.05,601.0,124
+F1,2017-2020,2,Iron 2017-2020: +hsCRP | ferritin,False,608,0.2,601.0,117
+F2,2017-2020,1,Glycemia 2017-2020: +fasting glucose,True,1572,0.01,416.0,0
+F2,2017-2020,1,Glycemia 2017-2020: +fasting glucose,True,1572,0.05,300.0,0
+F2,2017-2020,1,Glycemia 2017-2020: +fasting glucose,True,1572,0.2,195.0,0
+F2,2017-2020,2,Glycemia 2017-2020: +insulin | fasting glucose,True,1572,0.01,1572.0,0
+F2,2017-2020,2,Glycemia 2017-2020: +insulin | fasting glucose,True,1572,0.05,1572.0,0
+F2,2017-2020,2,Glycemia 2017-2020: +insulin | fasting glucose,True,1572,0.2,1572.0,0
+F3,2017-2020,1,Albuminuria 2017-2020: +HbA1c,True,3079,0.01,2833.0,0
+F3,2017-2020,1,Albuminuria 2017-2020: +HbA1c,True,3079,0.05,2644.0,0
+F3,2017-2020,1,Albuminuria 2017-2020: +HbA1c,True,3079,0.2,2284.5,0
+F3,2017-2020,2,Albuminuria 2017-2020: +hsCRP | HbA1c,True,3079,0.01,3076.0,99
+F3,2017-2020,2,Albuminuria 2017-2020: +hsCRP | HbA1c,True,3079,0.05,3076.0,98
+F3,2017-2020,2,Albuminuria 2017-2020: +hsCRP | HbA1c,True,3079,0.2,3076.0,90
+F1,2021-2023,1,Iron 2021-2023: +ferritin,True,363,0.01,271.0,0
+F1,2021-2023,1,Iron 2021-2023: +ferritin,True,363,0.05,271.0,0
+F1,2021-2023,1,Iron 2021-2023: +ferritin,True,363,0.2,271.0,0
+F1,2021-2023,2,Iron 2021-2023: +hsCRP | ferritin,True,363,0.01,313.0,0
+F1,2021-2023,2,Iron 2021-2023: +hsCRP | ferritin,True,363,0.05,313.0,0
+F1,2021-2023,2,Iron 2021-2023: +hsCRP | ferritin,True,363,0.2,313.0,0
+F2,2021-2023,1,Glycemia 2021-2023: +fasting glucose,True,1207,0.01,524.0,0
+F2,2021-2023,1,Glycemia 2021-2023: +fasting glucose,True,1207,0.05,402.0,0
+F2,2021-2023,1,Glycemia 2021-2023: +fasting glucose,True,1207,0.2,264.0,0
+F2,2021-2023,2,Glycemia 2021-2023: +insulin | fasting glucose,True,1207,0.01,1038.0,0
+F2,2021-2023,2,Glycemia 2021-2023: +insulin | fasting glucose,True,1207,0.05,1038.0,0
+F2,2021-2023,2,Glycemia 2021-2023: +insulin | fasting glucose,True,1207,0.2,1029.0,0
+F3,2021-2023,1,Albuminuria 2021-2023: +HbA1c,True,2110,0.01,1993.0,0
+F3,2021-2023,1,Albuminuria 2021-2023: +HbA1c,True,2110,0.05,1985.0,0
+F3,2021-2023,1,Albuminuria 2021-2023: +HbA1c,True,2110,0.2,1889.0,0
+F3,2021-2023,2,Albuminuria 2021-2023: +hsCRP | HbA1c,True,2110,0.01,2067.0,0
+F3,2021-2023,2,Albuminuria 2021-2023: +hsCRP | HbA1c,True,2110,0.05,2067.0,0
+F3,2021-2023,2,Albuminuria 2021-2023: +hsCRP | HbA1c,True,2110,0.2,2065.0,0

@@ -1,0 +1,39 @@
+{
+ "registration": "osf.io/qgrvm",
+ "n_claims": 18,
+ "n_blind": 16,
+ "Q1_median_R_adaptive": 0.7392552509910799,
+ "Q1_median_R_random": 0.9995125239639084,
+ "Q1_benchmark_exceeded": false,
+ "Q2_coprimary_k_le_m": 11,
+ "Q2_coprimary_sign_change": 3,
+ "Q2_crosstab": [
+  {
+   "boot_significant": false,
+   "fragile_k_le_m": true,
+   "sign_change_any": false,
+   "claims": 5
+  },
+  {
+   "boot_significant": false,
+   "fragile_k_le_m": true,
+   "sign_change_any": true,
+   "claims": 3
+  },
+  {
+   "boot_significant": true,
+   "fragile_k_le_m": false,
+   "sign_change_any": false,
+   "claims": 5
+  },
+  {
+   "boot_significant": true,
+   "fragile_k_le_m": true,
+   "sign_change_any": false,
+   "claims": 3
+  }
+ ],
+ "Q2_secondary_sig_and_k_le_2": 0,
+ "Q2_rule_applied": "fragility",
+ "Q2_bootstrap_significant_blind": 8
+}
