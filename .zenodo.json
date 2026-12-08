@@ -1,7 +1,7 @@
 {
   "title": "Basanos: verification budgets and label fragility for paired comparisons of frozen prediction rules",
   "upload_type": "software",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "creators": [
     {
@@ -10,7 +10,7 @@
       "orcid": "0000-0002-3124-3780"
     }
   ],
-  "description": "<p>Basanos is a Python package and command-line tool for deciding whether a second prediction rule improves on a first when reference labels are incomplete and each label costs a manual check. Given two frozen sets of predicted probabilities for the same participants, it computes exact deterministic bounds on the paired Brier-score gain over every completion of the unchecked labels, orders checks so the bounds narrow fastest, and reports how many checks settle the comparison. It also provides planning quantities (a priori and hindsight-optimal budgets, disagreement concentration), two anytime-valid statistical comparators (a uniform without-replacement betting test and a disagreement-weighted test), and label-fragility diagnostics: the fewest recorded-label flips that reverse the conclusion, and checks against documented assay-method differences.</p><p>The <code>basanos</code> command runs a verification study from a session file that stores the frozen predictions with their checksum, the analysis settings and every draw and recorded outcome in a hash-chained event log; status, reports and verification are recomputed from that log.</p><p>The repository includes a tutorial on public NHANES data and the code that reproduces the analyses of the accompanying study.</p>",
+  "description": "<p>Basanos is a Python package and command-line tool for deciding whether a second prediction rule improves on a first when reference labels are incomplete and each label costs a manual check. Given two frozen sets of predicted probabilities for the same participants, it computes exact deterministic bounds on the paired Brier-score gain over every completion of the unchecked labels, orders checks so the bounds narrow fastest, and reports how many checks settle the comparison. It also provides planning quantities (a priori and hindsight-optimal budgets, disagreement concentration), anytime-valid statistical comparators (a uniform without-replacement betting test and disagreement-weighted tests drawing with or without replacement, under any fixed sampling design, with optional unequal checking costs), and label-fragility diagnostics: the fewest recorded-label flips that reverse the conclusion, and checks against documented assay-method differences.</p><p>The <code>basanos</code> command runs a verification study from a session file that stores the frozen predictions with their checksum, the analysis settings and every draw and recorded outcome in a hash-chained event log; status, reports and verification are recomputed from that log.</p><p>The repository includes a tutorial on public NHANES data and the notebooks, simulation scripts, result tables and figure scripts that reproduce the registered and post hoc analyses of the accompanying study.</p>",
   "keywords": [
     "verification budget",
     "paired Brier score",
