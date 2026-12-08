@@ -6,7 +6,7 @@ import numpy as np
 from .core import EPS, PairedBrier
 
 __all__ = ["fragility_count", "error_widened_bounds", "relabel", "multiplicative_shift", "linear_conversion",
-           "assay_difference_check", "prevalence_restricted_bounds"]
+           "assay_difference_check", "prevalence_restricted_bounds", "constrained_fragility"]
 
 
 def _flip_shifts(model, y, reviewed):
@@ -90,3 +90,31 @@ def prevalence_restricted_bounds(model: PairedBrier, y_known, k_lo, k_hi):
     pre = np.concatenate([[0.0], np.cumsum(e)]); suf = np.concatenate([[0.0], np.cumsum(e[::-1])])
     ks = np.arange(lo, hi + 1)
     return C + float(pre[ks].min()), C + float(suf[ks].max())
+
+
+def constrained_fragility(model: PairedBrier, y, admissible, delta=0.0, eps=EPS):
+    """Fragility when only outcomes in an admissible set may be wrong (e.g. participants whose measured value lies
+    within a documented assay difference of the threshold); every other recorded outcome is held fixed.
+
+    Returns a dict with the exact bounds (L, U) on the gain over all relabelings of the admissible outcomes, the
+    constrained fragility count k (fewest admissible flips that move the conclusion across ``delta``; ``np.inf`` if
+    no relabeling of the admissible set can, 0 if the claim is not settled), the size of the admissible set, and
+    the number of admissible outcomes whose flip moves the gain toward ``delta``.
+    With every outcome admissible, k equals :func:`fragility_count`.
+    """
+    y = model._check_y(y)
+    A = np.asarray(admissible, bool)
+    if A.shape != y.shape:
+        raise ValueError("admissible must have one entry per record")
+    g = float(model.gain(y))
+    v = _flip_shifts(model, y, A)
+    dec = np.sort(np.clip(-v, 0, None))[::-1]; inc = np.sort(np.clip(v, 0, None))[::-1]
+    L, U = g - float(dec.sum()), g + float(inc.sum())
+    if g > delta + eps:
+        sh = np.cumsum(dec); i = np.flatnonzero(g - sh <= delta + eps); toward = int((dec > 0).sum())
+    elif g <= delta - eps:
+        sh = np.cumsum(inc); i = np.flatnonzero(g + sh > delta - eps); toward = int((inc > 0).sum())
+    else:
+        return {"L": L, "U": U, "k": 0, "n_admissible": int(A.sum()), "n_toward": 0}
+    k = int(i[0]) + 1 if i.size else np.inf
+    return {"L": L, "U": U, "k": k, "n_admissible": int(A.sum()), "n_toward": toward}

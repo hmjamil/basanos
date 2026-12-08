@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Basanos: verification budgets and label fragility for paired comparisons of frozen prediction rules"
-version: 0.2.0
+version: 0.3.0
 date-released: 2026-12-08
 license: MIT
 authors:
@@ -19,5 +19,5 @@ keywords:
   - label noise
   - anytime-valid inference
   - clinical prediction models
-doi: 10.5281/zenodo.24956798
+doi: 10.5281/zenodo.24956797
 repository-code: "https://github.com/hmjamil/basanos"

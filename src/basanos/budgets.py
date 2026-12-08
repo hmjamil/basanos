@@ -99,3 +99,21 @@ def disagreement_concentration(model: PairedBrier, share=0.5):
         return 0.0
     k = int(np.searchsorted(np.cumsum(w) / w.sum(), share) + 1)
     return k / model.n_units
+
+
+def certificate_cost(model: PairedBrier, y, order=None, cost=None, delta=0.0, eps=EPS):
+    """Certificate replayed along ``order`` (default: targeted) with per-unit costs.
+    Returns (units checked, total cost, side) where side is 'lower' (gain above delta), 'upper' or None."""
+    y = model._check_y(y)
+    order = model.targeted_order() if order is None else np.asarray(order, int)
+    cost = np.ones(model.n_units) if cost is None else np.asarray(cost, float)
+    L, U = model.trajectory(y, order)
+    b, side = first_resolution(L, U, delta, ("lower", "upper"), eps)
+    if b is None:
+        return None, float(cost[order].sum()), None
+    return b, float(cost[order[:b]].sum()), side
+
+
+def cost_aware_order(model: PairedBrier, cost):
+    """Units in decreasing order of width per unit cost; ties by unit label."""
+    return np.lexsort((model.unit_labels, -(model.unit_width / np.asarray(cost, float))))

@@ -1,6 +1,6 @@
 # Basanos
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24956798.svg)](https://doi.org/10.5281/zenodo.24956798)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24956797.svg)](https://doi.org/10.5281/zenodo.24956797)
 
 **Verification budgets and label fragility for paired comparisons of frozen prediction rules.**
 

@@ -159,3 +159,137 @@ def replay_weighted_test(model: PairedBrier, y, delta=0.0, alpha=0.05, runs=500,
         if not alive.any():
             break
     return (stop, ex, side) if return_side else (stop, ex)
+
+
+# ----------------------------------------------------------------------------- weighted test without replacement
+def _weighted_wor(w, x, T, alpha, R, seed, v=None, cost=None, census=None, c=0.5):
+    """Anytime-valid betting test of sum(x) > T, drawing units WITHOUT replacement with probability proportional
+    to v among the units not yet checked (any v > 0, fixed before checking).
+
+    w : per-unit width (max minus min of the unit's contribution), x : realized rise, 0 <= x <= w.
+    At each step, with r_j = v_j / w_j and r_min the smallest r among unchecked units, the statistic
+    Z = (r_min / r_i) * (x_i / w_i) lies in [0, 1] and E[Z | past] = r_min * (S - X) / V_rem, where S = sum(x),
+    X the realized sum so far and V_rem the unchecked total of v. Under the hypothesis S = T the conditional mean is
+    therefore known, and two one-sided betting processes give a two-sided level-alpha test. The certificate
+    (bounds over the checked units) is applied at every step as well.
+    census : optional array of unit indices checked first, in the given order, before sampling.
+    Returns budgets in checks, budgets in cost, decisions (+1 above, -1 not above), and whether the stop
+    came from the certificate (True) or the test (False).
+    """
+    w = np.asarray(w, float); x = np.asarray(x, float)
+    N = len(w)
+    v = w.copy() if v is None else np.asarray(v, float)
+    cost = np.ones(N) if cost is None else np.asarray(cost, float)
+    pos = np.flatnonzero(w > 0)
+    census = np.array([], int) if census is None else np.asarray(census, int)
+    X0 = 0.0; Wrem0 = w[pos].sum(); n0 = 0; c0 = 0.0
+    cen_set = set(census.tolist())
+    for u in census:                                      # deterministic census with the certificate
+        if X0 > T:
+            return np.full(R, n0), np.full(R, c0), np.ones(R, int), np.ones(R, bool)
+        if X0 + Wrem0 <= T:
+            return np.full(R, n0), np.full(R, c0), -np.ones(R, int), np.ones(R, bool)
+        X0 += x[u]; Wrem0 -= w[u]; n0 += 1; c0 += cost[u]
+    rest = np.array([u for u in pos if u not in cen_set], int)
+    if X0 > T or X0 + Wrem0 <= T or len(rest) == 0:
+        return (np.full(R, n0), np.full(R, c0), np.full(R, 1 if X0 > T else -1), np.ones(R, bool))
+    w_, x_, v_, k_ = w[rest], x[rest], v[rest], cost[rest]
+    m = len(rest); r = v_ / w_
+    rorder = np.argsort(r)                                # ascending ratio: used to track r_min among remaining
+    rng = np.random.default_rng(seed)
+    perm = np.argsort(-(np.log(rng.random((R, m))) / v_), axis=1)
+    thr = 2.0 / alpha; logthr = np.log(thr)
+    Kp = np.ones(R); Km = np.ones(R)
+    X = np.full(R, X0); Wr = np.full(R, Wrem0); Vr = np.full(R, v_.sum())
+    nb = np.full(R, float(n0)); cb = np.full(R, c0)
+    removed = np.zeros((R, m), bool); ptr = np.zeros(R, int)
+    S = np.zeros(R); mu_hat = np.full(R, 0.5); ss = np.full(R, 0.25)
+    alive = np.ones(R, bool); rows = np.arange(R)
+    out_n = np.full(R, np.nan); out_c = np.full(R, np.nan); dec = np.zeros(R, int); bycert = np.zeros(R, bool)
+    for t in range(1, m + 1):
+        du = alive & (X > T); dd = alive & (X + Wr <= T)
+        for msk, sgn in ((du, 1), (dd, -1)):
+            out_n[msk] = nb[msk]; out_c[msk] = cb[msk]; dec[msk] = sgn; bycert[msk] = True
+        alive &= ~(du | dd)
+        if not alive.any():
+            break
+        # r_min among remaining units, per run
+        while True:
+            head = rorder[np.minimum(ptr, m - 1)]
+            adv = removed[rows, head] & (ptr < m - 1)
+            if not adv.any():
+                break
+            ptr[adv] += 1
+        rmin = r[rorder[ptr]]
+        i = perm[:, t - 1]
+        mu = np.clip(rmin * (T - X) / Vr, 1e-12, 1 - 1e-12)
+        z = np.clip((rmin / r[i]) * (x_[i] / w_[i]), 0.0, 1.0)
+        base = np.sqrt(2 * logthr / ((ss / t) * t * np.log(t + 1)))
+        lp = np.minimum(base, c / mu); lm = np.minimum(base, c / (1 - mu))
+        Kp = np.where(alive, Kp * (1 + lp * (z - mu)), Kp)
+        Km = np.where(alive, Km * (1 - lm * (z - mu)), Km)
+        nb = np.where(alive, nb + 1, nb); cb = np.where(alive, cb + k_[i], cb)
+        X = np.where(alive, X + x_[i], X); Wr = np.where(alive, Wr - w_[i], Wr); Vr = np.where(alive, Vr - v_[i], Vr)
+        removed[rows, i] = True
+        up = alive & (Kp >= thr); dn = alive & ~up & (Km >= thr)
+        for msk, sgn in ((up, 1), (dn, -1)):
+            out_n[msk] = nb[msk]; out_c[msk] = cb[msk]; dec[msk] = sgn
+        alive &= ~(up | dn)
+        S += z; ss += (z - mu_hat) ** 2; mu_hat = (0.5 + S) / (t + 1)
+        if not alive.any():
+            break
+    if alive.any():
+        out_n[alive] = nb[alive]; out_c[alive] = cb[alive]; dec[alive] = np.where(X[alive] > T, 1, -1); bycert[alive] = True
+    return out_n, out_c, dec, bycert
+
+
+def unit_rise(model: PairedBrier, y):
+    """Per-unit realized rise of the lower bound, x_u = sum over the unit's records of alpha*(d(y) - min d)."""
+    y = model._check_y(y)
+    return np.bincount(model.unit, model.alpha * (model.c + model.s * y - model.lo), model.n_units)
+
+
+def predicted_variance_weights(model: PairedBrier, floor=0.1, p=None):
+    """Sampling weights w_u * max(sqrt(pi), floor), where pi is the predicted probability (default: the augmented
+    model's) of the outcome value under which the augmented model scores better. Uses predictions only."""
+    p = model.b if p is None else np.asarray(p, float)
+    pi_fav = np.where(model.b > model.a, p, 1 - p)
+    return np.bincount(model.unit, model.alpha * (model.hi - model.lo) * np.maximum(np.sqrt(pi_fav), floor),
+                       model.n_units)
+
+
+def weighted_wor_test(model: PairedBrier, y, delta=0.0, alpha=0.05, runs=500, seed=0, design="disagreement",
+                      cost=None, census=0.0, floor=0.1, c=0.5):
+    """Replay the disagreement-weighted betting test that draws units WITHOUT replacement.
+
+    design : "disagreement" (probability proportional to width), "predicted_variance" (see
+             predicted_variance_weights), "cost_aware" (width / sqrt(cost)), or an array of positive weights fixed
+             before checking.
+    cost   : optional per-unit checking costs; budgets are also reported in cost.
+    census : fraction of units (largest width first, targeted order) checked deterministically before sampling;
+             fixed in advance, so the test stays valid.
+    The certificate's bounds are applied after every check, so the procedure stops when either the test or the
+    bounds settle the claim. Returns a dict of arrays over runs: checks, cost, decision (+1 gain above delta,
+    -1 not above) and by_certificate (True when the bounds, not the test, settled the claim).
+    """
+    w = model.unit_width; x = unit_rise(model, y); T = delta - model.L0
+    if isinstance(design, str):
+        if design == "disagreement":
+            v = None
+        elif design == "predicted_variance":
+            v = predicted_variance_weights(model, floor)
+        elif design == "cost_aware":
+            if cost is None:
+                raise ValueError("design='cost_aware' needs cost")
+            v = w / np.sqrt(np.asarray(cost, float))
+        else:
+            raise ValueError(f"unknown design {design!r}")
+    else:
+        v = np.asarray(design, float)
+    cen = None
+    if census > 0:
+        order = model.targeted_order()
+        cen = order[: int(round(census * model.n_units))]
+        cen = cen[w[cen] > 0]
+    n, cc, d, bc = _weighted_wor(w, x, T, alpha, runs, seed, v=v, cost=cost, census=cen, c=c)
+    return dict(checks=n, cost=cc, decision=d, by_certificate=bc)

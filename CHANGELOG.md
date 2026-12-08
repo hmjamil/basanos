@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.0 (2026-12-08)
+
+Added
+* `constrained_fragility`: exact bounds on the gain and the fewest recorded-outcome errors that reverse it when only
+  an admissible set of outcomes (for example, participants within a documented assay difference of the threshold)
+  may be wrong; equals `fragility_count` when every outcome is admissible. Tests against exhaustive enumeration.
+* `reproduce/posthoc_round5.ipynb`: assay-constrained fragility on the registered claims (both directions and each
+  single direction), with exhaustive verification on small band sets.
+* `reproduce/make_tables_supplement.py`: builds Supplementary Tables S1 and S2 from the archived result tables.
+
+Unchanged
+* All 0.2.0 functions and the command-line tool.
+
 ## 0.2.0 (2026-12-08)
 
 Added

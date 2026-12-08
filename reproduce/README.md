@@ -22,9 +22,10 @@ predictions without refitting (except the refit bootstrap, which refits on purpo
 | Round 2 | `posthoc_round2.ipynb`, fresh session; upload `hemascope_registered_results.zip` | `posthoc2_*.csv` | Error-level sensitivity; weighted test without replacement; random reclassification within the assay band; Holm-adjusted bootstrap p-values |
 | Round 3 | `posthoc_round3.ipynb`, same procedure | `posthoc3_*.csv` | Census-then-sample hybrid; refit bootstrap |
 | Round 4 | `posthoc_round4.ipynb`, same procedure | `posthoc4_design_cost.csv` | Predicted-variance sampling design; unequal costs (simulated costs on the NHANES claims) |
+| Round 5 | `posthoc_round5.ipynb`, same procedure | `posthoc5_constrained_fragility.csv` | Assay-constrained fragility count |
 
 Approximate run times on a standard Colab CPU: round 1, 20–40 minutes; round 2, about 10 minutes; round 3, 10–30
-minutes (500 model refits per cohort); round 4, a few minutes.
+minutes (500 model refits per cohort); round 4, a few minutes; round 5, a few minutes (mostly the NHANES download).
 
 ## 3. Simulations (simulated data, not NHANES)
 
@@ -36,6 +37,9 @@ Run from `simulations/` with `basanos` installed. Each script is seeded and repr
 | `sim_validity_general.py` | printed rates | Error control with arbitrary fixed sampling weights and unequal costs |
 | `sim_regime.py` | `sim_regime.csv` | Simulated regimes (2,000 comparisons) |
 | `sim_design_cost.py` | `sim_design_cost.csv` | Sampling designs, census hybrid and unequal costs (1,500 comparisons) |
+
+Supplementary Tables S1 and S2: `python make_tables_supplement.py results` (writes the LaTeX table rows and a CSV
+of the merged values).
 
 ## 4. Figures
 
